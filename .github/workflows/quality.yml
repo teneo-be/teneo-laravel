@@ -40,7 +40,7 @@ jobs:
         run: composer update --prefer-dist --no-interaction --no-progress
 
       - name: Run Larastan
-        run: vendor/bin/phpstan analyse --no-progress
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 
   composer:
     runs-on: ubuntu-latest

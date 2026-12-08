@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.2.0 - Unreleased
+
+### Added
+
+- `MessageOpened` and `MessageClicked` events for `message.opened` and `message.clicked`, with the label of the relay
+  (`person`, `privacy_proxy` or `bot`), its reason, the IP address, the user agent and, for clicks, the clicked URL.
+  Helpers: `isHuman()`, `isPrivacyProxy()`, `isBot()`, `classification()`, `reason()`, `ip()`, `userAgent()` and `url()`.
+- `TrackingClassification` enum.
+- Accessors on `DeliveryEvent` for fields that were only in the raw payload: `smtpCode()`, `enhancedCode()`,
+  `sendingIp()`, `queuedAt()`, `dropDetail()`, `complaintSource()`, `complaintType()`, `complaintRecipientDomain()` and
+  `complaintReportedAt()`.
+- `MessageBounced::isHardBounce()`.
+- `Teneo\Laravel\Webhook\Signature::verify()` and `failure()`, to verify a webhook signature without the middleware.
+  One secret or a list of secrets (while a secret is being replaced) is accepted.
+- `teneo.webhook.tolerance` (`TENEO_WEBHOOK_TOLERANCE`) sets the allowed difference of the request timestamp, default 300 seconds.
+- README sections on credentials, on reading bounces, complaints and tracking, and on matching events to messages.
+- Larastan (level 8, no baseline), a Pint check and Dependabot. CI now runs PHP 8.2 to 8.5 with Laravel 11 to 13, on
+  prefer-lowest and prefer-stable.
+
+### Changed
+
+- The minimum version of `orchestra/testbench` for development is 9.5.
+- The middleware uses `Signature` for the check. `VerifySignature::decodeSecret()` and `VerifySignature::TOLERANCE_SECONDS` still work.
+
 ## 0.1.1 - 2026-12-09
 
 ### Fixed
