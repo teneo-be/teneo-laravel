@@ -3,10 +3,12 @@
 namespace Teneo\Laravel\Webhook;
 
 use Teneo\Laravel\Events\MessageBounced;
+use Teneo\Laravel\Events\MessageClicked;
 use Teneo\Laravel\Events\MessageComplained;
 use Teneo\Laravel\Events\MessageDelivered;
 use Teneo\Laravel\Events\MessageDropped;
 use Teneo\Laravel\Events\MessageExpired;
+use Teneo\Laravel\Events\MessageOpened;
 use Teneo\Laravel\Events\TeneoEvent;
 use Teneo\Laravel\Events\UnknownEventReceived;
 use Teneo\Laravel\Events\WebhookTestReceived;
@@ -28,6 +30,8 @@ final class EventFactory
             'message.bounced' => new MessageBounced($event),
             'message.expired' => new MessageExpired($event),
             'message.dropped' => new MessageDropped($event),
+            'message.opened' => new MessageOpened($event),
+            'message.clicked' => new MessageClicked($event),
             'message.complained' => new MessageComplained($event),
             'webhook.test' => new WebhookTestReceived($event),
             default => new UnknownEventReceived($event),

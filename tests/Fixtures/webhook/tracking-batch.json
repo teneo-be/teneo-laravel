@@ -1,0 +1,112 @@
+{
+    "id": "bat_01KB3W9T2R6Y8M4N7P5Q0X1C32",
+    "version": "2026-11-01",
+    "account": "ACME",
+    "sent_at": "2026-12-02T16:31:10Z",
+    "events": [
+        {
+            "id": "evt_01JDK8Z7Q4M9A1B2C3D4E5F6G8",
+            "type": "message.delivered",
+            "timestamp": "2026-12-02T07:52:26Z",
+            "data": {
+                "message": {
+                    "message_id": "<956486994.5286.1795539476304@app.example.com>",
+                    "from": "billing@example.com",
+                    "to": "anna@example.net",
+                    "relay_account": "orders",
+                    "mail_class": "orders",
+                    "queued_at": "2026-12-02T07:52:20Z",
+                    "headers": {
+                        "X-Order-Id": "4821",
+                        "X-Tag": "order,shipping",
+                        "X-Metadata": "{\"customer\":\"c-1042\",\"order\":4821}"
+                    }
+                },
+                "delivery": {
+                    "sending_ip": "203.0.113.24",
+                    "smtp_response": "198.51.100.26 accepted message./Remote host said: 250 2.0.0 OK queued as 1A2B3C/",
+                    "smtp_code": 250,
+                    "enhanced_code": "2.0.0"
+                }
+            }
+        },
+        {
+            "id": "evt_01KB3W9T2R6Y8M4N7P5Q0X1C2C",
+            "type": "message.opened",
+            "timestamp": "2026-12-02T16:30:12Z",
+            "data": {
+                "message": {
+                    "message_id": "<956486994.5286.1795539476304@app.example.com>",
+                    "to": "anna@example.net",
+                    "relay_account": "orders",
+                    "mail_class": "orders",
+                    "headers": {}
+                },
+                "tracking": {
+                    "classification": "privacy_proxy",
+                    "reason": "engine_privacy_flag",
+                    "ip": "17.58.63.12",
+                    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"
+                }
+            }
+        },
+        {
+            "id": "evt_01KB3W9T2R6Y8M4N7P5Q0X1C2D",
+            "type": "message.clicked",
+            "timestamp": "2026-12-02T16:31:07Z",
+            "data": {
+                "message": {
+                    "message_id": "<956486994.5286.1795539476304@app.example.com>",
+                    "to": "anna@example.net",
+                    "relay_account": "orders",
+                    "mail_class": "orders",
+                    "headers": {}
+                },
+                "tracking": {
+                    "classification": "person",
+                    "reason": "default",
+                    "ip": "198.51.100.17",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0 Safari/537.36",
+                    "url": "https://www.example.com/orders/4821?utm_source=mail"
+                }
+            }
+        },
+        {
+            "id": "evt_01KB3W9T2R6Y8M4N7P5Q0X1C2E",
+            "type": "message.clicked",
+            "timestamp": "2026-12-02T16:31:07Z",
+            "data": {
+                "message": {
+                    "message_id": "<956486994.5286.1795539476304@app.example.com>",
+                    "to": "anna@example.net",
+                    "relay_account": "orders",
+                    "mail_class": "orders",
+                    "headers": {}
+                },
+                "tracking": {
+                    "classification": "bot",
+                    "reason": "known_bot",
+                    "ip": "198.51.100.17",
+                    "user_agent": "Barracuda Link Scanner",
+                    "url": "https://www.example.com/unsubscribe"
+                }
+            }
+        },
+        {
+            "id": "evt_01JDK8Z7Q4M9A1B2C3D4E5F6GF",
+            "type": "message.deferred",
+            "timestamp": "2026-12-02T07:52:31Z",
+            "data": {
+                "message": {
+                    "message_id": "<956486994.5290.1795539476309@app.example.com>",
+                    "from": "billing@example.com",
+                    "to": "erin@example.net",
+                    "relay_account": "orders",
+                    "mail_class": "orders",
+                    "queued_at": "2026-12-02T07:52:20Z",
+                    "headers": {}
+                }
+            }
+        }
+    ]
+}

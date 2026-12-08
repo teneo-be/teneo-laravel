@@ -5,10 +5,12 @@ namespace Teneo\Laravel\Tests;
 use Illuminate\Support\Facades\Event;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Teneo\Laravel\Events\MessageBounced;
+use Teneo\Laravel\Events\MessageClicked;
 use Teneo\Laravel\Events\MessageComplained;
 use Teneo\Laravel\Events\MessageDelivered;
 use Teneo\Laravel\Events\MessageDropped;
 use Teneo\Laravel\Events\MessageExpired;
+use Teneo\Laravel\Events\MessageOpened;
 use Teneo\Laravel\Events\UnknownEventReceived;
 use Teneo\Laravel\Events\WebhookTestReceived;
 use Teneo\Laravel\TeneoServiceProvider;
@@ -21,6 +23,8 @@ abstract class TestCase extends Orchestra
         MessageExpired::class,
         MessageDropped::class,
         MessageComplained::class,
+        MessageOpened::class,
+        MessageClicked::class,
         WebhookTestReceived::class,
         UnknownEventReceived::class,
     ];

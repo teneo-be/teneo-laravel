@@ -1,0 +1,29 @@
+{
+    "id": "bat_01KB3W9T2R6Y8M4N7P5Q0X1C31",
+    "version": "2026-11-01",
+    "account": "ACME",
+    "sent_at": "2026-12-02T16:31:10Z",
+    "events": [
+        {
+            "id": "evt_01KB3W9T2R6Y8M4N7P5Q0X1C2D",
+            "type": "message.clicked",
+            "timestamp": "2026-12-02T16:31:07Z",
+            "data": {
+                "message": {
+                    "message_id": "<956486994.5286.1795539476304@app.example.com>",
+                    "to": "anna@example.net",
+                    "relay_account": "orders",
+                    "mail_class": "orders",
+                    "headers": {}
+                },
+                "tracking": {
+                    "classification": "person",
+                    "reason": "default",
+                    "ip": "198.51.100.17",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0 Safari/537.36",
+                    "url": "https://www.example.com/orders/4821?utm_source=mail"
+                }
+            }
+        }
+    ]
+}
