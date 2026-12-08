@@ -11,6 +11,9 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Teneo\Laravel\Check\RelayProbe;
 use Teneo\Laravel\Check\SmtpRelayProbe;
 use Teneo\Laravel\Console\CheckCommand;
+use Teneo\Laravel\Console\WebhookDeleteCommand;
+use Teneo\Laravel\Console\WebhookListCommand;
+use Teneo\Laravel\Console\WebhookSetupCommand;
 use Teneo\Laravel\Mail\TeneoApiTransport;
 use Teneo\Laravel\Mail\TeneoSmtpTransport;
 use Teneo\Laravel\Webhook\VerifySignature;
@@ -33,7 +36,7 @@ class TeneoServiceProvider extends ServiceProvider
 
         if ($this->app->runningInConsole()) {
             $this->publishes([__DIR__.'/../config/teneo.php' => config_path('teneo.php')], 'teneo-config');
-            $this->commands([CheckCommand::class]);
+            $this->commands([CheckCommand::class, WebhookSetupCommand::class, WebhookListCommand::class, WebhookDeleteCommand::class]);
         }
 
         $this->registerWebhookRoute();

@@ -247,6 +247,45 @@ know has `classification()` null and counts as nothing.
 
 The same open or click always has the same event id. Store the ids you have seen if a repeat would do harm.
 
+## Set up the webhook automatically
+
+Instead of adding the endpoint by hand in the console, the package can create it through the Teneo console API. Create
+an API key with the `webhooks` scope in the console and set it:
+
+```
+TENEO_API_KEY=tk_live_...
+```
+
+Then run:
+
+```bash
+php artisan teneo:webhook:setup
+```
+
+By default this registers the package's own route (built from `APP_URL`, so that must be an `https` address) for all
+events and all relay accounts. The command prints the signing secret (`whsec_...`) once. Put it in
+`TENEO_WEBHOOK_SECRET`, or add `--write-env` to have the command write it to your `.env` file. Without that flag your
+`.env` is never touched.
+
+| Option | Meaning |
+| --- | --- |
+| `url` | Another https address instead of the package route |
+| `--events=message.bounced,message.complained` | Only these event types (default: all) |
+| `--accounts=shop` | Only these relay accounts (default: all) |
+| `--description=...` | A label shown in the console |
+| `--dry-run` | Show what would happen, change nothing |
+| `--replace` | If the address already exists, give it a new signing secret (the old one keeps working for 24 hours) |
+| `--write-env` | Write the new secret to `TENEO_WEBHOOK_SECRET` in `.env` |
+
+If an endpoint for the address already exists, the command says so and changes nothing unless you pass `--replace`.
+`php artisan teneo:webhook:list` shows your endpoints, and `php artisan teneo:webhook:delete we_abc123` deletes one
+(it asks first, unless you pass `--force`). `php artisan teneo:check` also checks the API key when it is set.
+
+Platforms can use the same client: `Teneo\Laravel\Api\Webhooks::fromConfig()` has `list()`, `create()`, `find()`,
+`update()`, `delete()`, `replaceSecret()` and `sendTest()`. Failures throw `ConsoleException` (or `ConsoleUnauthorized`,
+`ConsoleForbidden`, `ConsoleNotFound`, `ConsoleValidationFailed`) with the message of the API. The key is never part of
+a message. `TENEO_CONSOLE_URL` changes the API address (default `https://console.teneo.be/api/v4`).
+
 ## Bounces, complaints and tracking for integrators
 
 If you build a mail product on top of Teneo, this is how to read the events. It follows the Teneo webhook documentation.

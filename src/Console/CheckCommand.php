@@ -3,8 +3,12 @@
 namespace Teneo\Laravel\Console;
 
 use Illuminate\Console\Command;
+use Teneo\Laravel\Api\Webhooks;
 use Teneo\Laravel\Check\RelayProbe;
 use Teneo\Laravel\Credentials;
+use Teneo\Laravel\Exceptions\ConsoleException;
+use Teneo\Laravel\Exceptions\ConsoleForbidden;
+use Teneo\Laravel\Exceptions\ConsoleUnauthorized;
 use Teneo\Laravel\Exceptions\WebhookSecretMissing;
 use Teneo\Laravel\Webhook\VerifySignature;
 
@@ -57,6 +61,42 @@ final class CheckCommand extends Command
             }
         }
 
+        if (! $this->checkApiKey()) {
+            $status = self::FAILURE;
+        }
+
         return $status;
+    }
+
+    /** Validates TENEO_API_KEY when it is set. Returns false when the key is set but does not work. */
+    private function checkApiKey(): bool
+    {
+        $client = Webhooks::fromConfig();
+
+        if (! $client->hasKey()) {
+            $this->components->warn('No API key is set. This is fine unless you want teneo:webhook:setup to create the webhook for you.');
+
+            return true;
+        }
+
+        try {
+            $count = count($client->list());
+        } catch (ConsoleForbidden) {
+            $this->components->error('TENEO_API_KEY is valid but has no "read" or "webhooks" scope. Create a key with the "webhooks" scope in the Teneo console.');
+
+            return false;
+        } catch (ConsoleUnauthorized) {
+            $this->components->error('TENEO_API_KEY was refused by the console. The key may be wrong, expired or revoked.');
+
+            return false;
+        } catch (ConsoleException $e) {
+            $this->components->error('The console API check failed: '.$e->getMessage());
+
+            return false;
+        }
+
+        $this->components->info("The API key works. The account has {$count} webhook endpoint(s).");
+
+        return true;
     }
 }

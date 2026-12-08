@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `php artisan teneo:webhook:setup` creates the webhook endpoint through the Teneo console API (`--dry-run`,
+  `--replace`, `--events`, `--accounts`, `--description`, `--write-env`), `teneo:webhook:list` and `teneo:webhook:delete`.
+- `Teneo\Laravel\Api\Webhooks`, a client for the console webhook API, with typed `ConsoleException`s.
+- `teneo.api_key` (`TENEO_API_KEY`) and `teneo.console_url` (`TENEO_CONSOLE_URL`).
+- `teneo:check` validates `TENEO_API_KEY` when it is set.
+
 ## 0.2.0 - Unreleased
 
 ### Added

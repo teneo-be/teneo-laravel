@@ -18,6 +18,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Console API key
+    |--------------------------------------------------------------------------
+    |
+    | Only needed for teneo:webhook:setup, teneo:webhook:list and
+    | teneo:webhook:delete. Create a key with the "webhooks" scope in the Teneo
+    | console. It is separate from the relay login and never used to send mail.
+    |
+    */
+
+    'api_key' => env('TENEO_API_KEY'),
+
+    'console_url' => env('TENEO_CONSOLE_URL', 'https://console.teneo.be/api/v4'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Webhooks
     |--------------------------------------------------------------------------
     |
