@@ -4,26 +4,31 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.2', '8.3', '8.4']
+        php: ['8.2', '8.3', '8.4', '8.5']
         laravel: ['11', '12', '13']
+        stability: [prefer-lowest, prefer-stable]
         exclude:
+          # Laravel 13 needs PHP 8.3 or higher
           - php: '8.2'
             laravel: '13'
         include:
           - laravel: '11'
-            testbench: '^9.0'
+            testbench: '^9.5'
           - laravel: '12'
             testbench: '^10.0'
           - laravel: '13'
             testbench: '^11.0'
 
-    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}
+    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }} / ${{ matrix.stability }}
 
     steps:
       - uses: actions/checkout@v4
@@ -35,10 +40,10 @@ jobs:
 
       - name: Install dependencies
         run: |
-          # every Laravel 11 release carries a security advisory by now; it is still tested
+          # the oldest releases of Laravel carry security advisories by now; they are still tested
           composer config audit.block-insecure false
-          composer require "laravel/framework:^${{ matrix.laravel }}.0" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
-          composer update --prefer-dist --no-interaction --no-progress
+          composer require "laravel/framework:^${{ matrix.laravel }}.0" "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction --no-update
+          composer update --${{ matrix.stability }} --prefer-dist --no-interaction --no-progress
 
       - name: Run tests
         run: vendor/bin/phpunit

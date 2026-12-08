@@ -15,7 +15,7 @@ final class SmtpRelayProbe implements RelayProbe
         $socket = @stream_socket_client('tcp://'.Credentials::HOST.':'.TeneoSmtpTransport::PORT, $errorCode, $errorMessage, $this->timeout);
 
         if ($socket === false) {
-            return ProbeResult::failed('connect', trim($errorMessage) !== '' ? trim($errorMessage) : 'error '.$errorCode);
+            return ProbeResult::failed('connect', trim((string) $errorMessage) !== '' ? trim((string) $errorMessage) : 'error '.$errorCode);
         }
 
         fclose($socket);

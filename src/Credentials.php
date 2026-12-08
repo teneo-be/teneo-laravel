@@ -30,7 +30,7 @@ final class Credentials
 
         $login = trim((string) $login);
 
-        return new self($login, (string) $password, self::mailClassOf($login));
+        return new self($login, (string) $password, (string) self::mailClassOf($login));
     }
 
     /**
