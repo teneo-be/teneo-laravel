@@ -7,7 +7,7 @@ Send mail from Laravel through the Teneo relay, and receive signed delivery even
 - A webhook endpoint that verifies the signature and fires one Laravel event per delivery event.
 - `php artisan teneo:check` to test your relay login without sending any mail.
 
-Teneo has no API key. Your relay login and its password are your credentials, for SMTP and for the API.
+Sending needs no API key. Your relay login and its password are your credentials, for SMTP and for the API. An API key is only needed to set up webhooks from Laravel (see below).
 
 ## Requirements
 
@@ -17,7 +17,7 @@ Teneo has no API key. Your relay login and its password are your credentials, fo
 
 ## Credentials
 
-Teneo has no API token. Every relay account has a login and a password, and these are your credentials for SMTP
+Sending needs no API token. Every relay account has a login and a password, and these are your credentials for SMTP
 (SMTP AUTH) and for the submission API alike.
 
 1. Open the Relay accounts page of the Teneo console and create a relay account, or rotate the password of an existing one.
