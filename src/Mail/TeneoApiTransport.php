@@ -20,7 +20,9 @@ use Throwable;
 
 /**
  * Posts the complete MIME message to the Teneo submission API. The API answers HTTP 200 with a JSON body in
- * every case, so the body decides whether the message was accepted.
+ * every case, so the body decides whether the message was accepted. In MIME mode the API takes no from_email, so the
+ * envelope sender goes in "return_path": the sender of the Envelope, which is the Sender or else the From address of
+ * the message, as with SMTP. Without it the message would leave with an empty Return-Path.
  */
 final class TeneoApiTransport extends AbstractTransport
 {
@@ -65,6 +67,7 @@ final class TeneoApiTransport extends AbstractTransport
                 'message' => [
                     'mailclass' => $this->credentials->mailClass,
                     'envelope_recipients' => array_map(static fn (Address $address) => $address->getEncodedAddress(), $message->getEnvelope()->getRecipients()),
+                    'return_path' => $message->getEnvelope()->getSender()->getAddress(),
                     'mime' => $message->toString(),
                 ],
             ], JSON_THROW_ON_ERROR);

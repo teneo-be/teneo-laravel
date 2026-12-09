@@ -46,14 +46,39 @@ class ApiTransportTest extends TestCase
         $this->assertSame(['username', 'password', 'message'], array_keys($body));
         $this->assertSame(self::LOGIN, $body['username']);
         $this->assertSame('PASSWORD', $body['password']);
-        $this->assertSame(['mailclass', 'envelope_recipients', 'mime'], array_keys($body['message']));
+        $this->assertSame(['mailclass', 'envelope_recipients', 'return_path', 'mime'], array_keys($body['message']));
         $this->assertSame('orders', $body['message']['mailclass']);
         $this->assertSame(['anna@example.net', 'bob@example.net'], $body['message']['envelope_recipients']);
+        $this->assertSame('billing@example.com', $body['message']['return_path']);
         $this->assertSame($sent->toString(), $body['message']['mime']);
 
         foreach (['From: Billing <billing@example.com>', 'To: anna@example.net', 'Cc: bob@example.net', 'Reply-To: support@example.com', 'Subject: Your order', 'X-Order-Id: 4821', 'multipart/alternative'] as $part) {
             $this->assertStringContainsString($part, $body['message']['mime']);
         }
+    }
+
+    public function test_the_return_path_is_the_bare_from_address_when_there_is_no_sender(): void
+    {
+        $this->transport($this->ok())->send((new Email)->from(new Address('billing@example.com', 'Billing, Inc.'))->to('anna@example.net')->subject('Hi')->text('Hello'));
+
+        $this->assertSame('billing@example.com', $this->requests[0]['body']['message']['return_path']);
+    }
+
+    public function test_the_return_path_is_the_sender_header_when_there_is_one(): void
+    {
+        $this->transport($this->ok())->send((new Email)->from('billing@example.com')->sender(new Address('system@example.com', 'System'))->to('anna@example.net')->subject('Hi')->text('Hello'));
+
+        $this->assertSame('system@example.com', $this->requests[0]['body']['message']['return_path']);
+    }
+
+    public function test_an_explicit_envelope_sender_is_the_return_path(): void
+    {
+        $this->transport($this->ok())->send(
+            (new Email)->from('billing@example.com')->sender('system@example.com')->to('anna@example.net')->subject('Hi')->text('Hello'),
+            new Envelope(new Address('bounces@example.com'), [new Address('anna@example.net')]),
+        );
+
+        $this->assertSame('bounces@example.com', $this->requests[0]['body']['message']['return_path']);
     }
 
     public function test_bcc_recipients_are_in_the_envelope_but_not_in_the_headers(): void
