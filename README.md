@@ -87,8 +87,9 @@ A mailer entry may also carry its own `login` and `password` keys, which then wi
 
 ## Tags and metadata
 
-Tags and metadata are your own labels on a message. Teneo gives them back in every webhook event, so you can match an
-event to an order, a user or a campaign.
+Tags and metadata are your own labels on a message. Teneo gives them back in the delivery events of that message
+(delivered, bounced, expired, complained, dropped), so you can match an event to an order, a user or a campaign. Opens
+and clicks do not carry them: match those on the message id.
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
