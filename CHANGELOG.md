@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 - 2026-12-09
+
+First stable release. The public API (the `teneo` mail transport, the webhook route, the events and the Artisan
+commands) now follows semantic versioning.
 
 ### Added
 
@@ -9,11 +12,6 @@
 - `Teneo\Laravel\Api\Webhooks`, a client for the console webhook API, with typed `ConsoleException`s.
 - `teneo.api_key` (`TENEO_API_KEY`) and `teneo.console_url` (`TENEO_CONSOLE_URL`).
 - `teneo:check` validates `TENEO_API_KEY` when it is set.
-
-## 0.2.0 - Unreleased
-
-### Added
-
 - `MessageOpened` and `MessageClicked` events for `message.opened` and `message.clicked`, with the label of the relay
   (`person`, `privacy_proxy` or `bot`), its reason, the IP address, the user agent and, for clicks, the clicked URL.
   Helpers: `isHuman()`, `isPrivacyProxy()`, `isBot()`, `classification()`, `reason()`, `ip()`, `userAgent()` and `url()`.
